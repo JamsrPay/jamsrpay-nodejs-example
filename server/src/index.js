@@ -9,6 +9,7 @@ import userRoutes from "./routes/users.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import paymentRoutes from "./routes/payments.js";
 import webhookRoutes from "./routes/webhook.js";
+import transactionRoutes from "./routes/transactions.js";
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.use("/api/health", healthRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/webhooks", webhookRoutes);
+app.use("/api/transactions", transactionRoutes);
 
 // Error handler
 app.use(errorHandler);

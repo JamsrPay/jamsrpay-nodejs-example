@@ -28,8 +28,8 @@ export const createPayment = async (data) => {
     const { id, paymentUrl } = await jamsrpay.createInvoice({
       amount,
       orderId: transaction.id,
-      cancelUrl: "http://localhost:3000",
-      successUrl: "http://localhost:3000",
+      cancelUrl: "http://localhost:5173",
+      successUrl: "http://localhost:5173/transactions",
     });
     console.log(`Invoice created with id ${id}`);
     console.log(`Invoice created with url ${paymentUrl}`);
