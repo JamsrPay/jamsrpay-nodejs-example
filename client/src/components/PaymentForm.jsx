@@ -1,9 +1,9 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@jamsr-ui/react";
+import { Button, toast } from "@jamsr-ui/react";
 import { RHFInput, RHFProvider } from "@jamsr-ui/rhf";
-
+import api from "../api/client";
 import { useForm } from "react-hook-form";
 import { coerce, object } from "zod";
 
@@ -24,19 +24,17 @@ export const PaymentForm = () => {
     formState: { isSubmitting },
   } = methods;
 
-  // const onSubmit = handleSubmit(async (data) => {
-  //   const response = await createPayment(data);
-  //   if (response.success === true) {
-  //     window.open(response.paymentUrl);
-  //     toast.success(response.message);
-  //   } else {
-  //     toast.error(response.message);
-  //   }
-  // });
-
-  const onSubmit = handleSubmit((data) => {
-    console.log(data);
+  const onSubmit = handleSubmit(async (data) => {
+    const response = await api.post("/payments", { amount: data.amount });
+    console.log(response);
+    if (response.status === 200 && response.data.success === true) {
+      window.open(response.data.paymentUrl);
+      toast.success(response.data.message);
+    } else {
+      toast.error(response.data.message);
+    }
   });
+
   return (
     <RHFProvider
       methods={methods}

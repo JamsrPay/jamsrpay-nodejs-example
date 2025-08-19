@@ -7,6 +7,7 @@ import { connectDB } from "./db.js";
 import healthRoutes from "./routes/health.js";
 import userRoutes from "./routes/users.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import paymentRoutes from "./routes/payments.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use(express.json());
 // Routes
 app.use("/api/health", healthRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/payments", paymentRoutes);
 
 // Error handler
 app.use(errorHandler);
