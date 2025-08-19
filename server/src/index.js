@@ -2,12 +2,13 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
-
+import bodyParser from "body-parser";
 import { connectDB } from "./db.js";
 import healthRoutes from "./routes/health.js";
 import userRoutes from "./routes/users.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import paymentRoutes from "./routes/payments.js";
+import webhookRoutes from "./routes/webhook.js";
 
 const app = express();
 
@@ -15,11 +16,13 @@ const app = express();
 app.use(cors());
 app.use(morgan("dev"));
 app.use(express.json());
+app.use(bodyParser.json());
 
 // Routes
 app.use("/api/health", healthRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/webhooks", webhookRoutes);
 
 // Error handler
 app.use(errorHandler);
