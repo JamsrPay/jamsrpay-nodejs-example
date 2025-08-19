@@ -1,5 +1,25 @@
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Home from "./pages/Home";
+import Transactions from "./pages/Transactions";
 
 export default function App() {
-  return <Home />;
+  return (
+    <BrowserRouter>
+      {/* Simple Navigation */}
+      <nav className="flex gap-4 p-4 bg-gray-100">
+        <Link to="/" className="hover:underline">
+          Home
+        </Link>
+        <Link to="/transactions" className="hover:underline">
+          Transactions
+        </Link>
+      </nav>
+
+      {/* Routes */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/transactions" element={<Transactions />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
