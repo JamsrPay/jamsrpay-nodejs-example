@@ -1,5 +1,3 @@
-"use server";
-
 import { Jamsrpay } from "../lib/jamsrpay.js";
 import Transaction from "../models/transaction.js";
 import mongoose from "mongoose";

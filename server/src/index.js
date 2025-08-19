@@ -3,10 +3,11 @@ import express from "express";
 import cors from "cors";
 import morgan from "morgan";
 import bodyParser from "body-parser";
+
 import { connectDB } from "./db.js";
-import healthRoutes from "./routes/health.js";
-import userRoutes from "./routes/users.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+
+import healthRoutes from "./routes/health.js";
 import paymentRoutes from "./routes/payments.js";
 import webhookRoutes from "./routes/webhook.js";
 import transactionRoutes from "./routes/transactions.js";
@@ -21,7 +22,6 @@ app.use(bodyParser.json());
 
 // Routes
 app.use("/api/health", healthRoutes);
-app.use("/api/users", userRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/webhooks", webhookRoutes);
 app.use("/api/transactions", transactionRoutes);
