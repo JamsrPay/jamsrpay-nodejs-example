@@ -1,5 +1,3 @@
-"use client";
-
 import { Chip } from "@jamsr-ui/react";
 
 export const TransactionColumns = [

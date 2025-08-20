@@ -1,5 +1,3 @@
-"use client";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, toast } from "@jamsr-ui/react";
 import { RHFInput, RHFProvider } from "@jamsr-ui/rhf";
@@ -13,7 +11,7 @@ export const paymentSchema = object({
 
 export const PaymentForm = () => {
   const defaultValues = {
-    amount: 1,
+    amount: 10,
   };
   const methods = useForm({
     defaultValues,
@@ -26,9 +24,8 @@ export const PaymentForm = () => {
 
   const onSubmit = handleSubmit(async (data) => {
     const response = await api.post("/payments", { amount: data.amount });
-    console.log(response);
     if (response.status === 200 && response.data.success === true) {
-      window.open(response.data.paymentUrl);
+      location.href = response.data.paymentUrl;
       toast.success(response.data.message);
     } else {
       toast.error(response.data.message);
