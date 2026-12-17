@@ -3,7 +3,7 @@ import { Chip } from "@jamsr-ui/react";
 export const TransactionColumns = [
   {
     accessorKey: "id",
-    header: "Invoice Id",
+    header: "Order ID",
   },
   {
     accessorKey: "amount",
@@ -37,6 +37,6 @@ export const TransactionColumns = [
   {
     accessorKey: "updatedAt",
     header: "Last Processed",
-    accessorFn: (row) => new Date(row.createdAt).toUTCString(),
+    accessorFn: (row) => new Date(row.updatedAt).toUTCString(),
   },
 ];

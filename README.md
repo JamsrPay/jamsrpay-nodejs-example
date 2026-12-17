@@ -1,91 +1,44 @@
-# JamsrPay Integration in MERN Stack (React + Node.js + MongoDB)
+# JamsrPay hosted checkout with Node.js
 
-This template helps you quickly set up and configure **JamsrPay** with:
+Create a USD order from React, open hosted checkout through Express, and record verified payments in MongoDB.
 
-- **Frontend** → React (Vite) + Tailwind v4 + Jamsr UI
-- **Backend** → Node.js (Express) + MongoDB (Mongoose)
-- **Payments** → JamsrPay Integration (create payments, webhooks, transactions API)
+## Run locally
 
----
-
-## ⚡ Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18+ recommended)
-- [MongoDB](https://www.mongodb.com/try/download/community) (local or Atlas)
-- [ngrok](https://ngrok.com/) (for webhook testing)
-- Package manager: `npm` | `pnpm` | `yarn`
-
----
-
-# 🎨 Frontend Setup
-
-## Installation Dependencies
+Use Node.js 22, pnpm 10, and a dedicated MongoDB database. Start MongoDB locally or set `MONGODB_URI` to your development database.
 
 ```sh
-pnpm install
-# or
-npm install
-```
-
-## Run the Frontend
-
-```sh
+cd server
+pnpm install --frozen-lockfile
+cp .env.example .env
 pnpm dev
-# or
-npm run dev
 ```
 
-Frontend will be running at: `http://localhost:5173`
-
-# 🖥️ Backend Setup (Node.js + Express + MongoDB)
-
-## Installation
+In a second terminal, start the client from the repository root.
 
 ```sh
-pnpm install
-# or
-npm install
-```
-
-**Configure Environment Variables**
-Create a `.env` file inside `server/` and add the neccessary values:
-
-```env
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/jamsrpay
-API_KEY=your-jamsrpay-api-key
-WEBHOOK_SECRET=your-webhook-secret
-```
-
-## Run the Server
-
-```sh
+cd client
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-npm run dev
 ```
 
-Server should be running at: `http://localhost:4000`
+Open [localhost:5173](http://localhost:5173). Vite proxies `/api` to port 4000. The server saves the intent and store IDs before sending the checkout URL to React. Express mounts the webhook route before its JSON parser to preserve the signed bytes.
 
-**Ngrok Setup (For Local Webhook Testing)**
+## Configure the sandbox
 
-Create Webhook on JamsrPay https://sandbox.jamsrpay.com
+1. [Enable a test payment method](https://docs.jamsrpay.com/accepted-currencies) and [create an API key](https://docs.jamsrpay.com/api-keys). Set `JAMSRPAY_API_KEY` in `server/.env`.
+2. Forward **only** `/api/webhooks/jamsrpay` to port 4000 through a public HTTPS endpoint. [Register that URL](https://docs.jamsrpay.com/webhook-setup) for `invoice.paid`. Set `JAMSRPAY_WEBHOOK_SECRET` to its signing secret in `server/.env`.
+3. Optionally set `JAMSRPAY_REDIRECT_URL` to an HTTPS URL for your app’s `/transactions` page. Restart the server after changing the environment.
 
-If you need to test webhooks locally, install and run ngrok: https://ngrok.com/downloads/mac-os
+Keep both secrets on the server. This sandbox demo accepts user-entered amounts and lists transactions without authentication. Keep it private. In a storefront, calculate prices from your catalog and restrict access to each customer’s orders.
 
-Start ngrok to expose your local server:
+## Test the payment flow
 
-```sh
-ngrok http 4000
-```
+Enter **12 USD** and submit the form. [Pay the invoice](https://docs.jamsrpay.com/test-payment) using only test funds on the selected network. Refresh **Transactions** to see the result.
 
-Forwarding https://xxxx.ngrok.io -> http://localhost:4000
+- `PENDING` is the initial local order state. A browser redirect never completes an order.
+- The [official SDK](https://github.com/JamsrPay/sdks/tree/main/packages/typescript) verifies the webhook signature and retrieves the invoice. The app checks the store, intent, order reference, USD price, and cryptocurrency amounts.
+- Only a fully paid invoice without an additional status moves the order to `COMPLETED`. A conditional database update prevents repeat completion. Expired, partial, manual, and excess payments stay pending for review in this demo.
 
-Paste this into JamsrPay webhook settings: `https://xxxx.ngrok.io/api/webhooks/jamsrpay`
+If an order stays pending, check your webhook URL and signing secret, then [compare the invoice with the order](https://docs.jamsrpay.com/payment-verification). The demo has no background reconciliation worker.
 
-**Test Coin (TRX Nile)** 
-https://nileex.io/join/getJoinPage
-
-## Support
-
-For any issues, visit the JamsrPay GitHub repository or contact support.
+Run `node --test test/*.mjs` from `server` to test checkout and signature verification with simulated API responses.

@@ -26,7 +26,6 @@ export const PaymentForm = () => {
     const response = await api.post("/payments", { amount: data.amount });
     if (response.status === 200 && response.data.success === true) {
       location.href = response.data.paymentUrl;
-      toast.success(response.data.message);
     } else {
       toast.error(response.data.message);
     }
@@ -42,7 +41,7 @@ export const PaymentForm = () => {
       <RHFInput
         name="amount"
         variant="outlined"
-        label="Enter amount"
+        label="Amount (USD)"
         isNumberInput
       />
       <Button

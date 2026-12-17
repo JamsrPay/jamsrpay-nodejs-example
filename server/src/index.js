@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
-import bodyParser from "body-parser";
+
 
 import { connectDB } from "./db.js";
 import { errorHandler } from "./middleware/errorHandler.js";
@@ -17,13 +17,13 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(morgan("dev"));
+// Verify signatures over the original bytes before JSON parsing.
+app.use("/api/webhooks", express.raw({ type: "application/json" }), webhookRoutes);
 app.use(express.json());
-app.use(bodyParser.json());
 
 // Routes
 app.use("/api/health", healthRoutes);
 app.use("/api/payments", paymentRoutes);
-app.use("/api/webhooks", webhookRoutes);
 app.use("/api/transactions", transactionRoutes);
 
 // Error handler
