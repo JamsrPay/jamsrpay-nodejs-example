@@ -11,6 +11,9 @@ const TransactionSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    intentId: { type: String, unique: true, sparse: true },
+    storeId: String,
+    invoiceId: { type: String, unique: true, sparse: true },
     status: {
       type: String,
       enum: ["PENDING", "COMPLETED", "FAILED"],
